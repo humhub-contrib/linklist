@@ -12,6 +12,7 @@
 use humhub\modules\linklist\assets\Assets;
 use humhub\widgets\bootstrap\Button;
 use humhub\widgets\form\ActiveForm;
+use humhub\widgets\form\ContentHiddenCheckbox;
 
 Assets::register($this);
 ?>
@@ -40,6 +41,8 @@ Assets::register($this);
         <div class="mb-3">
             <?= $form->field($link, 'sort_order')->textInput(); ?>
         </div>
+
+        <?= $form->field($link, 'hidden')->widget(ContentHiddenCheckbox::class) ?>
 
         <?= Button::save()->submit() ?>
 

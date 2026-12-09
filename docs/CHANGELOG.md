@@ -9,6 +9,10 @@ Changelog
 - Enh: Colour tokens of the core 1.20 instead of the deprecated ones (humhub/humhub#8707)
 - Enh: Tabler icons (incl. link glyph, no dot separator), `humhub\widgets\menu\MenuLink` instead of the deprecated `ui\menu\MenuLink`
 
+0.9.3 (Unreleased)
+------------------
+- Enh #87: Add stream visibility settings for new links globally and in spaces and profiles, with a checkbox for each link
+
 0.9.2 (October 13, 2026)
 ------------------------
 - Fix: Refined link form handling
