@@ -19,7 +19,7 @@ class ConfigureForm extends Model
     public ContentContainerActiveRecord $contentContainer;
     public $enableDeadLinkValidation;
     public $enableWidget;
-    public $contentHiddenDefault = false;
+    public $contentHiddenDefault;
 
     private ContentContainerSettingsManager $settings;
 

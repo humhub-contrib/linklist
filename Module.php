@@ -41,7 +41,7 @@ class Module extends ContentContainerModule
 
     public function getContentHiddenDefault(ContentContainerActiveRecord $container): bool
     {
-        return (bool) $this->settings->contentContainer($container)->get('contentHiddenDefault', false);
+        return (bool) $this->settings->contentContainer($container)->get('contentHiddenDefault', true);
     }
 
     /**

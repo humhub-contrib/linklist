@@ -3,7 +3,7 @@ Changelog
 
 0.9.3 (Unreleased)
 ------------------
-- Enh #87: Add defaults for hiding new links from the stream in spaces and profiles, with a visibility checkbox on each link
+- Enh #87: Hide new links from the stream by default, with visibility settings for spaces, profiles and individual links
 
 0.9.2 (October 13, 2026)
 ------------------------
