@@ -46,7 +46,7 @@ class Link extends ContentActiveRecord
             return $this->hiddenValue;
         }
 
-        if (!$this->isNewRecord || $this->content->hidden) {
+        if (!$this->isNewRecord || $this->content->hidden !== null) {
             return (bool) $this->content->hidden;
         }
 

@@ -7,7 +7,6 @@ use humhub\modules\content\components\ContentContainerController;
 use humhub\modules\content\components\ContentContainerControllerAccess;
 use humhub\modules\linklist\models\Category;
 use humhub\modules\linklist\models\Link;
-use humhub\modules\linklist\models\ConfigureForm;
 use humhub\modules\user\models\User;
 use humhub\modules\space\models\Space;
 use Yii;
@@ -32,7 +31,6 @@ class LinklistController extends ContentContainerController
         return [
             [ContentContainerControllerAccess::RULE_USER_GROUP_ONLY => [Space::USERGROUP_MEMBER, User::USERGROUP_SELF]],
             [ControllerAccess::RULE_POST, 'actions' => ['delete-category', 'delete-link']],
-            [ControllerAccess::RULE_ADMIN_ONLY, 'actions' => ['config']],
         ];
     }
 
@@ -223,22 +221,6 @@ class LinklistController extends ContentContainerController
         }
 
         return $this->redirect($this->contentContainer->createUrl('/linklist/linklist/index'));
-    }
-
-    /**
-     * Configuration for space administrators and profile owners.
-     */
-    public function actionConfig()
-    {
-        $form = new ConfigureForm(['contentContainer' => $this->contentContainer]);
-
-        if ($form->load(Yii::$app->request->post()) && $form->save()) {
-            $this->view->saved();
-
-            return $this->redirect($this->contentContainer->createUrl('/linklist/linklist/config'));
-        }
-
-        return $this->render('config', ['model' => $form]);
     }
 
 }

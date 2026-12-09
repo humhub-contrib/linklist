@@ -23,6 +23,9 @@ class ConfigureForm extends Model
 
     private ContentContainerSettingsManager $settings;
 
+    /**
+     * @inheritdoc
+     */
     public function init()
     {
         parent::init();
@@ -58,7 +61,6 @@ class ConfigureForm extends Model
         return [
             'enableDeadLinkValidation' => Yii::t('LinklistModule.base', 'Extend link validation by a connection test.'),
             'enableWidget' => Yii::t('LinklistModule.base', 'Show the links as a widget on the right.'),
-            'contentHiddenDefault' => Yii::t('LinklistModule.base', 'Hide new links from the stream.'),
         ];
     }
 

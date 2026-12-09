@@ -9,6 +9,7 @@ use humhub\modules\linklist\models\Link;
 use humhub\modules\space\models\Space;
 use humhub\modules\user\models\User;
 use Yii;
+use yii\helpers\Url;
 
 class Module extends ContentContainerModule
 {
@@ -34,14 +35,29 @@ class Module extends ContentContainerModule
     /**
      * @inheritdoc
      */
+    public function getConfigUrl()
+    {
+        return Url::to(['/linklist/config/index']);
+    }
+
+    /**
+     * @inheritdoc
+     */
     public function getContentContainerConfigUrl(ContentContainerActiveRecord $container)
     {
-        return $container->createUrl('/linklist/linklist/config');
+        return $container->createUrl('/linklist/config-container/index');
     }
 
     public function getContentHiddenDefault(ContentContainerActiveRecord $container): bool
     {
-        return (bool) $this->settings->contentContainer($container)->get('contentHiddenDefault', true);
+        $default = $this->settings->contentContainer($container)->get('contentHiddenDefault');
+
+        return (bool) ($default ?? $this->getContentHiddenGlobalDefault());
+    }
+
+    public function getContentHiddenGlobalDefault(): bool
+    {
+        return (bool) $this->settings->get('contentHiddenGlobalDefault', false);
     }
 
     /**
