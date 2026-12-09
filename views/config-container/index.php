@@ -11,6 +11,7 @@ use humhub\modules\linklist\assets\Assets;
 use humhub\modules\linklist\models\ConfigureForm;
 use humhub\widgets\bootstrap\Button;
 use humhub\widgets\form\ActiveForm;
+use humhub\widgets\form\ContentHiddenCheckbox;
 
 Assets::register($this);
 ?>
@@ -26,6 +27,9 @@ Assets::register($this);
 
         <?= $form->field($model, 'enableDeadLinkValidation')->checkbox(); ?>
         <?= $form->field($model, 'enableWidget')->checkbox(); ?>
+        <?= $form->field($model, 'contentHiddenDefault')->widget(ContentHiddenCheckbox::class, [
+            'type' => ContentHiddenCheckbox::TYPE_CONTENTCONTAINER,
+        ]) ?>
 
         <hr>
         <?= Button::save()->submit() ?>

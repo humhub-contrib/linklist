@@ -2,7 +2,11 @@
 
 namespace humhub\modules\linklist\models;
 
+use humhub\modules\content\components\ContentContainerActiveRecord;
+use humhub\modules\content\components\ContentContainerSettingsManager;
+use humhub\modules\linklist\Module;
 use Yii;
+use yii\base\Model;
 
 /**
  * LinklistConfigureForm defines the configurable fields.
@@ -10,10 +14,29 @@ use Yii;
  * @package humhub.modules.linklist.forms
  * @author Sebastian Stumpf
  */
-class ConfigureForm extends \yii\base\Model
+class ConfigureForm extends Model
 {
+    public ContentContainerActiveRecord $contentContainer;
     public $enableDeadLinkValidation;
     public $enableWidget;
+    public $contentHiddenDefault;
+
+    private ContentContainerSettingsManager $settings;
+
+    /**
+     * @inheritdoc
+     */
+    public function init()
+    {
+        parent::init();
+
+        /** @var Module $module */
+        $module = Yii::$app->getModule('linklist');
+        $this->settings = $module->settings->contentContainer($this->contentContainer);
+        $this->enableDeadLinkValidation = $this->settings->get('enableDeadLinkValidation');
+        $this->enableWidget = $this->settings->get('enableWidget');
+        $this->contentHiddenDefault = $module->getContentHiddenDefault($this->contentContainer);
+    }
 
     /**
      * Declares the validation rules.
@@ -24,6 +47,7 @@ class ConfigureForm extends \yii\base\Model
             // why do i nee a rule if if i dont haveobne, the value is not saved at all!
             ['enableDeadLinkValidation', 'boolean', 'falseValue' => 0, 'trueValue' => 1],
             ['enableWidget', 'boolean', 'falseValue' => 0, 'trueValue' => 1],
+            ['contentHiddenDefault', 'boolean'],
         ];
     }
 
@@ -38,6 +62,19 @@ class ConfigureForm extends \yii\base\Model
             'enableDeadLinkValidation' => Yii::t('LinklistModule.base', 'Extend link validation by a connection test.'),
             'enableWidget' => Yii::t('LinklistModule.base', 'Show the links as a widget on the right.'),
         ];
+    }
+
+    public function save(): bool
+    {
+        if (!$this->validate()) {
+            return false;
+        }
+
+        $this->settings->set('enableDeadLinkValidation', $this->enableDeadLinkValidation);
+        $this->settings->set('enableWidget', $this->enableWidget);
+        $this->settings->set('contentHiddenDefault', (int) $this->contentHiddenDefault);
+
+        return true;
     }
 
 }
