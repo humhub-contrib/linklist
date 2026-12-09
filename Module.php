@@ -39,6 +39,11 @@ class Module extends ContentContainerModule
         return $container->createUrl('/linklist/linklist/config');
     }
 
+    public function getContentHiddenDefault(ContentContainerActiveRecord $container): bool
+    {
+        return (bool) $this->settings->contentContainer($container)->get('contentHiddenDefault', false);
+    }
+
     /**
      * @inheritdoc
      */

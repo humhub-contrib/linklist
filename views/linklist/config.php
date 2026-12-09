@@ -26,6 +26,7 @@ Assets::register($this);
 
         <?= $form->field($model, 'enableDeadLinkValidation')->checkbox(); ?>
         <?= $form->field($model, 'enableWidget')->checkbox(); ?>
+        <?= $form->field($model, 'contentHiddenDefault')->checkbox(); ?>
 
         <hr>
         <?= Button::save()->submit() ?>

@@ -1,6 +1,10 @@
 Changelog
 =========
 
+0.9.3 (Unreleased)
+------------------
+- Enh #87: Add defaults for hiding new links from the stream in spaces and profiles, with a visibility checkbox on each link
+
 0.9.2 (October 13, 2026)
 ------------------------
 - Fix: Refined link form handling

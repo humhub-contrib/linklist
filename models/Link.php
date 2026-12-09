@@ -3,6 +3,7 @@
 namespace humhub\modules\linklist\models;
 
 use humhub\modules\content\components\ContentActiveRecord;
+use humhub\modules\linklist\Module;
 use humhub\modules\linklist\widgets\WallEntry;
 use Yii;
 
@@ -24,13 +25,45 @@ class Link extends ContentActiveRecord
 {
     public $wallEntryClass = WallEntry::class;
 
+    private mixed $hiddenValue = null;
+
     public function beforeSave($insert)
     {
         if ($this->sort_order == "") {
             $this->sort_order = 0;
         }
 
+        if ($insert || $this->hiddenValue !== null) {
+            $this->content->hidden = (int) $this->getHidden();
+        }
+
         return parent::beforeSave($insert);
+    }
+
+    public function getHidden(): mixed
+    {
+        if ($this->hiddenValue !== null) {
+            return $this->hiddenValue;
+        }
+
+        if (!$this->isNewRecord || $this->content->hidden) {
+            return (bool) $this->content->hidden;
+        }
+
+        $container = $this->content->container;
+        if ($container === null) {
+            return false;
+        }
+
+        /** @var Module $module */
+        $module = Yii::$app->getModule('linklist');
+
+        return $module->getContentHiddenDefault($container);
+    }
+
+    public function setHidden(mixed $value): void
+    {
+        $this->hiddenValue = $value;
     }
 
     public function getContentName()
@@ -62,6 +95,7 @@ class Link extends ContentActiveRecord
             [['href', 'title', 'description'], 'safe'],
             [['href', 'title'], 'required'],
             ['href', 'url'],
+            ['hidden', 'boolean'],
         ];
     }
 
